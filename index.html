@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="application-version" content="Cadastro Zeladoria - banco OS 2027">
+<title>Ordens de Serviço 2027 | SDR Ouro Fino Paulista</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+<style>
+:root{--navy:#102b4e;--navy2:#173d68;--blue:#2875b9;--soft:#eaf3fb;--ink:#243447;--muted:#68788a;--line:#dce4ec;--page:#f2f5f8;--success:#24734c;--shadow:0 8px 26px rgba(16,43,78,.07);--radius:13px}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);font:13px/1.5 Montserrat,Arial,sans-serif}
+.page{width:min(1480px,calc(100% - 40px));margin:26px auto 36px}
+.brand,.panel,.footer{background:#fff;border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.brand{padding:16px 22px;margin-bottom:18px}.brand img{display:block;width:100%;max-height:125px;object-fit:contain;object-position:left center}
+.intro{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;margin:0 2px 18px}.eyebrow{color:var(--blue);font-size:10px;font-weight:800;letter-spacing:.13em;text-transform:uppercase}
+h1{margin:3px 0 0;color:var(--navy);font-size:clamp(22px,3vw,30px);line-height:1.2;font-weight:800;letter-spacing:-.03em}.intro p{margin:6px 0 0;color:var(--muted);font-size:12px}
+.year{padding:8px 13px;border-radius:30px;background:var(--soft);border:1px solid #cfe1f2;color:var(--navy);font-size:10px;font-weight:800;white-space:nowrap}
+.panel{margin-bottom:19px;overflow:visible}.heading{display:flex;align-items:center;gap:11px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f8fbfe,#fff);border-radius:var(--radius) var(--radius) 0 0}
+.num{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--navy);color:#fff;font-weight:800}
+.heading h2,.table-title{margin:0;color:var(--navy);font-size:14px;font-weight:800}.heading p,.table-sub{margin:2px 0 0;color:var(--muted);font-size:10px}
+.content{padding:20px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 14px}
+.field{display:flex;flex-direction:column;min-width:0}.field label{margin:0 0 7px;color:#42546a;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
+.field label span{color:#8492a1;font-weight:500;letter-spacing:0;text-transform:none}
+.field input,.field select,.field textarea{width:100%;min-height:42px;padding:10px 12px;color:var(--ink);background:#fbfcfe;border:1px solid #d5dee8;border-radius:8px;outline:none;font:500 12px Montserrat,Arial,sans-serif;transition:.18s}
+.field textarea{min-height:94px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{background:#fff;border-color:var(--blue);box-shadow:0 0 0 3px #2875b91f}
+.field input[readonly]{background:#f0f3f6;color:#5e6e7f}.field input::placeholder,.field textarea::placeholder{color:#a1adba}
+.s12{grid-column:span 12}.s8{grid-column:span 8}.s7{grid-column:span 7}.s6{grid-column:span 6}.s5{grid-column:span 5}.s4{grid-column:span 4}.s3{grid-column:span 3}.s2{grid-column:span 2}
+.autocomplete{position:relative}.lista{position:absolute;top:calc(100% + 4px);left:0;right:0;max-height:245px;overflow:auto;z-index:1000;background:#fff;border:1px solid #cbd8e5;border-radius:9px;box-shadow:0 12px 28px #102b4e29}.lista:empty{display:none}
+.lista div{padding:10px 12px;border-bottom:1px solid #edf1f5;cursor:pointer;font-size:11px}.lista div:hover{background:var(--soft)}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:9px;padding:15px 20px;border-top:1px solid var(--line);background:#fbfcfe;border-radius:0 0 var(--radius) var(--radius)}
+button{min-height:39px;padding:9px 15px;border:1px solid transparent;border-radius:8px;cursor:pointer;font:700 11px Montserrat,Arial,sans-serif;transition:.15s}
+button:hover{transform:translateY(-1px)}.primary{background:var(--navy);color:#fff}.primary:hover{background:var(--navy2)}.secondary{background:#fff;color:var(--navy);border-color:#cbd7e3}.secondary:hover{background:#f1f6fb}.export{background:var(--blue);color:#fff}
+.status{margin-left:auto;color:var(--success);font-size:10px;font-weight:800;overflow-wrap:anywhere}
+.table-panel{overflow:hidden}.table-head{padding:16px 20px;border-bottom:1px solid var(--line)}.table-wrap{width:100%;overflow-x:auto}
+#tabela{width:100%;min-width:900px;border-collapse:separate;border-spacing:0;font-size:11px}#tabela th{padding:12px 11px;background:var(--navy);color:#fff;text-align:left;white-space:nowrap;font-size:9px;font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+#tabela td{padding:11px;color:#425267;border-bottom:1px solid #e9eef3;vertical-align:middle}#tabela tbody tr:nth-child(even){background:#f8fafc}#tabela tbody tr:hover{background:#edf5fc}#tabela td:first-child{color:var(--navy);font-weight:800}
+#tabela td button{min-height:30px;padding:6px 9px;background:var(--soft);color:var(--navy);border:1px solid #d3e4f3;font-size:10px}
+.footer{margin-top:19px;padding:10px 16px}.footer img{display:block;width:100%;max-height:105px;object-fit:contain}
+.conclusao-card{grid-column:span 12;border:1px solid #d7e5f2;border-radius:10px;background:#f8fbfe;padding:14px 16px}.conclusao-linha{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.conclusao-linha input[type=checkbox]{width:20px;height:20px;accent-color:var(--success);cursor:pointer}.conclusao-linha label{font-size:12px;font-weight:800;color:var(--navy);cursor:pointer}.conclusao-status{display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.04em}.conclusao-status.pendente{background:#fff4df;color:#946200;border:1px solid #f0dcae}.conclusao-status.finalizado{background:#e8f5ed;color:#24734c;border:1px solid #c5e4d0}.conclusao-ajuda{margin:8px 0 0;color:var(--muted);font-size:10px}.conclusao-data{margin-top:12px;max-width:260px}.painel-execucao{padding:16px 20px}.metricas-execucao{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metrica-execucao{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}.metrica-execucao strong{display:block;color:var(--navy);font-size:24px;line-height:1.2}.metrica-execucao small{display:block;margin-top:5px;color:var(--muted);font-size:9px;font-weight:800;text-transform:uppercase}.metrica-execucao.finalizadas strong{color:var(--success)}.metrica-execucao.pendentes strong{color:#946200}.barra-progresso{height:9px;margin-top:14px;overflow:hidden;background:#e9eef3;border-radius:20px}.barra-progresso span{display:block;height:100%;width:0;background:var(--success);border-radius:20px;transition:width .2s}.mensal-wrap{margin-top:18px;overflow-x:auto}.mensal-titulo{margin:0 0 8px;color:var(--navy);font-size:11px;font-weight:800}.mensal-tabela{width:100%;border-collapse:collapse;font-size:10px}.mensal-tabela th,.mensal-tabela td{padding:8px 10px;border-bottom:1px solid #e9eef3;text-align:left}.mensal-tabela th{background:#f1f6fb;color:var(--navy);font-size:9px;text-transform:uppercase}.status-os{display:inline-block;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}.status-os.pendente{background:#fff4df;color:#946200}.status-os.finalizado{background:#e8f5ed;color:#24734c}.clima-card{border:1px solid #d7e5f2;border-radius:10px;background:#f7fbff;padding:14px 16px}.clima-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.clima-status{font-size:10px;font-weight:800;color:var(--blue)}.clima-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.clima-item{background:#fff;border:1px solid #e3ebf3;border-radius:8px;padding:10px}.clima-item small{display:block;color:var(--muted);font-size:9px;font-weight:700;text-transform:uppercase}.clima-item strong{display:block;margin-top:3px;color:var(--navy);font-size:14px}.clima-nota{margin:10px 0 0;color:#647589;font-size:10px}.clima-acao{margin-top:10px}.clima-acao button{min-height:32px;padding:7px 11px}@media(max-width:760px){.clima-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metricas-execucao{grid-template-columns:repeat(2,minmax(0,1fr))}.painel-execucao{padding:14px}}
+@media(max-width:760px){.page{width:calc(100% - 22px);margin:12px auto 24px}.brand{padding:12px}.brand img{max-height:90px;object-position:center}.intro{align-items:flex-start;flex-direction:column}.content{padding:14px}.heading,.table-head{padding:13px 14px}.grid{gap:13px 10px}.s8,.s7,.s6,.s5,.s4,.s3,.s2{grid-column:span 6}.actions{padding:13px 14px}.actions button{flex:1 1 calc(50% - 8px)}.status{flex:1 1 100%;margin:3px 0 0}}
+@media(max-width:440px){.s8,.s7,.s6,.s5,.s4,.s3,.s2{grid-column:span 12}.actions button{flex-basis:100%}h1{font-size:22px}.field input,.field select,.field textarea{min-height:44px}}
+@media print{body{background:#fff}.page{width:100%;margin:0}.actions,.table-panel{display:none!important}.brand,.panel,.footer{box-shadow:none;break-inside:avoid}}
+</style>
+</head>
+<body>
+<main class="page">
+<header class="brand"><img src="./logo_sdrofp.png" alt="Logo institucional SDROFP"></header>
+<div class="intro"><div><div class="eyebrow">Sistema institucional de atendimento</div><h1>Ordens de Serviço</h1><p>Cadastro, acompanhamento e organização das solicitações — exercício 2027.</p></div><div class="year">BANCO INDEPENDENTE · 2027</div></div>
+
+<section class="panel">
+<div class="heading"><div class="num">01</div><div><h2>Identificação da solicitação</h2><p>Dados do protocolo e da pessoa solicitante.</p></div></div>
+<div class="content"><div class="grid">
+<div class="field s3"><label for="os">Nº OS *</label><input id="os" autocomplete="off" placeholder="Número da ordem"></div>
+<div class="field s4"><label for="oficio">Nº Ofício / Ouvidoria</label><input id="oficio" placeholder="Número do documento"></div>
+<div class="field s5"><label for="data">Data da solicitação</label><input id="data" type="date"></div>
+<div class="field s8"><label for="solicitante">Solicitante</label><input id="solicitante" placeholder="Nome do solicitante"></div>
+<div class="field s4"><label for="contato">Contato</label><input id="contato" placeholder="Telefone ou e-mail"></div>
+</div></div></section>
+
+<section class="panel">
+<div class="heading"><div class="num">02</div><div><h2>Localização do serviço</h2><p>Pesquise o logradouro para preencher automaticamente o bairro.</p></div></div>
+<div class="content"><div class="grid">
+<div class="field s7 autocomplete"><label for="rua">Endereço <span>(pesquisa no banco de ruas)</span></label><input id="rua" autocomplete="off" placeholder="Digite o nome da rua"><div id="lista" class="lista"></div></div>
+<div class="field s2"><label for="numero">Nº</label><input id="numero" placeholder="Nº"></div>
+<div class="field s3"><label for="bairro">Bairro</label><input id="bairro" readonly placeholder="Preenchido pela rua"></div>
+</div></div></section>
+
+<section class="panel">
+<div class="heading"><div class="num">03</div><div><h2>Classificação e execução</h2><p>Origem, tipo de serviço e dados da equipe responsável.</p></div></div>
+<div class="content"><div class="grid">
+<div class="field s6"><label for="origem">Origem</label><select id="origem">
+<option value="">Selecione...</option><option>1 - Aplicativo</option>
+<option>2 - E-mail</option>
+<option>3 - Gabinete do Prefeito</option>
+<option>4 - Interna</option>
+<option>5 - Ofício de Vereadores/Secretarias</option>
+<option>6 - Outras Secretarias</option>
+<option>7 - Ouvidoria</option>
+<option>8 - Presencial</option>
+<option>9 - Telefônica</option>
+</select></div>
+<div class="field s6"><label for="tipo">Tipo de serviço *</label><select id="tipo">
+<option value="">Selecione...</option>
+<option>1 - Apoio a munícipe</option><option>2 - Caiação</option><option>3 - Caminhão Pipas</option><option>4 - Capinação</option><option>5 - Cata Bagulho</option><option>6 - Construção</option><option>7 - Desassoreamento</option><option>8 - Descarte Irregular</option><option>9 - Drenagem</option><option>10 - Emergência</option><option>11 - Fiscalização</option><option>12 - Iluminação Pública</option><option>13 - Limpeza de Boca de Lobo/ Boca de Leão</option><option>14 - Manutenção/Limpeza de Mobiliário Urbano</option><option>15 - Manutenção em Ponto de Ônibus</option><option>16 - Manutenção/Reparo em Vias</option><option>17 - Nivelamento</option><option>18 - Poda de Árvores</option><option>19 - Recolha de Capinação/ Recolha de Poda</option><option>20 - Remoção de Árvores</option><option>21 - Remoção de Ponto de Ônibus</option><option>22 - Tapa Buraco</option><option>23 - Troca de Tampa/ Reparo de Gradil</option><option>24 - Varrição de rua</option>
+</select></div>
+<div class="field s6 autocomplete"><label for="responsavel">Responsável</label><input id="responsavel" autocomplete="off" placeholder="Digite ou selecione o responsável"><div id="listaResponsaveis" class="lista"></div></div>
+<div class="field s6 autocomplete"><label for="equipamento">Equipamento</label><input id="equipamento" autocomplete="off" placeholder="Digite ou selecione o equipamento"><div id="listaEquipamentos" class="lista"></div></div>
+<div class="field s6"><label for="inicio">Data de início</label><input id="inicio" type="date"></div>
+<div class="field s6"><label for="fim">Data de término</label><input id="fim" type="date"></div>
+<div class="field s12"><label for="descricao">Descrição do serviço</label><textarea id="descricao" rows="4" placeholder="Descreva a solicitação, as providências e as observações relevantes..."></textarea></div>
+<div class="conclusao-card">
+  <div class="conclusao-linha">
+    <input id="servicoFinalizado" type="checkbox" onchange="alterarStatusFinalizacao()">
+    <label for="servicoFinalizado">Serviço finalizado</label>
+    <span id="statusFinalizacao" class="conclusao-status pendente">PENDENTE DE CONCLUSÃO</span>
+  </div>
+  <p id="ajudaFinalizacao" class="conclusao-ajuda">A OS permanece aberta até a confirmação da execução.</p>
+  <div id="blocoDataFinalizacao" class="field conclusao-data" hidden>
+    <label for="dataFinalizacao">Data da finalização</label>
+    <input id="dataFinalizacao" type="date">
+  </div>
+</div>
+</div></div>
+<div class="actions">
+<button class="primary" type="button" onclick="salvar()">Salvar OS</button>
+<button class="secondary" type="button" onclick="carregarRegistros()">↻ Atualizar dados</button>
+<button class="secondary" type="button" onclick="limparFormulario()">Limpar formulário</button>
+<button class="export" type="button" onclick="exportarExcel()">⇩ Exportar Excel</button>
+<span id="statusBanco" class="status">Preparando conexão com o banco 2027...</span>
+</div></section>
+
+<section class="panel">
+<div class="heading"><div class="num">04</div><div><h2>Registro meteorológico da execução</h2><p>Consulta histórica automática vinculada à data de início do serviço.</p></div></div>
+<div class="content">
+  <div class="clima-card">
+    <div class="clima-topo">
+      <div><strong style="color:var(--navy)">Condição meteorológica do dia</strong><div class="clima-nota">Local de referência: Ouro Fino Paulista, Ribeirão Pires/SP · Data considerada: início da execução.</div></div>
+      <span id="climaStatus" class="clima-status">Aguardando data de início</span>
+    </div>
+    <div class="clima-grid">
+      <div class="clima-item"><small>Condição</small><strong id="climaCondicao">—</strong></div>
+      <div class="clima-item"><small>Precipitação estimada</small><strong id="climaChuva">—</strong></div>
+      <div class="clima-item"><small>Temperatura média</small><strong id="climaTempMedia">—</strong></div>
+      <div class="clima-item"><small>Nebulosidade média</small><strong id="climaNebulosidade">—</strong></div>
+      <div class="clima-item"><small>Temperatura mínima</small><strong id="climaTempMin">—</strong></div>
+      <div class="clima-item"><small>Temperatura máxima</small><strong id="climaTempMax">—</strong></div>
+      <div class="clima-item"><small>Estação CEMADEN</small><strong>ID 4072</strong></div>
+      <div class="clima-item"><small>Chuva CEMADEN</small><strong id="climaCemaden">Pendente</strong></div>
+    </div>
+    <p class="clima-nota" id="climaFonte">A consulta será iniciada quando a data de início for preenchida. Os dados do Open-Meteo são reanálise meteorológica, não observação direta no endereço da OS.</p>
+    <div class="clima-acao"><button type="button" class="secondary" onclick="consultarClima(true)">↻ Consultar novamente</button></div>
+  </div>
+</div>
+</section>
+
+<section class="panel">
+<div class="heading"><div class="num">05</div><div><h2>Acompanhamento de execução</h2><p>Contagem automática das OS cadastradas e das finalizações registradas.</p></div></div>
+<div class="painel-execucao">
+  <div class="metricas-execucao">
+    <div class="metrica-execucao"><strong id="totalOS">0</strong><small>Total de OS</small></div>
+    <div class="metrica-execucao finalizadas"><strong id="totalFinalizadas">0</strong><small>Serviços finalizados</small></div>
+    <div class="metrica-execucao pendentes"><strong id="totalPendentes">0</strong><small>Pendentes de conclusão</small></div>
+    <div class="metrica-execucao"><strong id="percentualFinalizadas">0%</strong><small>Percentual concluído</small></div>
+  </div>
+  <div class="barra-progresso" aria-label="Percentual de serviços finalizados"><span id="barraFinalizadas"></span></div>
+  <div class="mensal-wrap">
+    <h3 class="mensal-titulo">Finalizações por mês — conforme a data de conclusão</h3>
+    <table class="mensal-tabela"><thead><tr><th>Mês</th><th>Serviços finalizados</th></tr></thead><tbody id="resumoMensalFinalizacoes"><tr><td colspan="2">Aguardando dados...</td></tr></tbody></table>
+  </div>
+</div>
+</section>
+
+<section class="panel table-panel">
+<div class="table-head"><h2 class="table-title">Ordens de Serviço cadastradas</h2><p class="table-sub">Selecione “Editar” para carregar os dados da OS no formulário.</p></div>
+<div class="table-wrap"><table id="tabela"><thead><tr><th>OS</th><th>Ofício</th><th>Data</th><th>Solicitante</th><th>Endereço</th><th>Nº</th><th>Bairro</th><th>Status</th><th>Ação</th></tr></thead><tbody></tbody></table></div>
+</section>
+<footer class="footer"><img src="./rodape.png" alt="Rodapé institucional"></footer>
+</main>
+<script>
+
+
+// AUTOCOMPLETE DE ENDEREÇO — BUSCA DIRETA NA TABELA ruas
+let ruas = [];
+let ruaSelecionada = null;
+let buscaRuasTimer = null;
+let ultimaBuscaRuas = "";
+
+function montarEndereco(rua) {
+    return [rua["TIPO"], rua["COMPLEMENTO DO NOME"], rua["NOME"]]
+        .filter(valor => valor !== null && valor !== undefined && String(valor).trim() !== "")
+        .map(valor => String(valor).trim())
+        .join(" ");
+}
+
+function normalizar(texto) {
+    return String(texto || "")
+        .toLowerCase()
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "");
+}
+
+function escaparHtml(texto) {
+    return String(texto ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+const input = document.getElementById("rua");
+const lista = document.getElementById("lista");
+const bairro = document.getElementById("bairro");
+
+function limparListaRuas() {
+    if (lista) lista.innerHTML = "";
+}
+
+function selecionarRua(rua) {
+    ruaSelecionada = rua;
+    ruas = [rua, ...ruas.filter(r => String(r.id) !== String(rua.id))];
+    input.value = montarEndereco(rua);
+    bairro.value = rua["BAIRRO"] || "";
+    limparListaRuas();
+}
+
+function mostrarSugestoesRuas(resultados) {
+    limparListaRuas();
+    if (!resultados.length) {
+        lista.innerHTML = '<div style="color:#777;cursor:default;">Nenhuma rua encontrada.</div>';
+        return;
+    }
+
+    resultados.forEach(rua => {
+        const div = document.createElement("div");
+        const endereco = montarEndereco(rua) || rua["NOME COMPLETO"] || "Rua sem nome";
+        const identificador = rua["NÚMERO DA RUA"] !== null && rua["NÚMERO DA RUA"] !== undefined && rua["NÚMERO DA RUA"] !== ""
+            ? `Nº da rua: ${rua["NÚMERO DA RUA"]}`
+            : "";
+        div.innerHTML = `<strong>${escaparHtml(endereco)}</strong><br><small>${escaparHtml(rua["BAIRRO"] || "Bairro não informado")} ${escaparHtml(identificador)}</small>`;
+        div.addEventListener("mousedown", event => {
+            event.preventDefault();
+            selecionarRua(rua);
+        });
+        lista.appendChild(div);
+    });
+}
+
+async function buscarRuasNoBanco(texto) {
+    const termo = String(texto || "").trim();
+    if (!termo) {
+        limparListaRuas();
+        return;
+    }
+
+    const termoNormalizado = normalizar(termo);
+    if (termoNormalizado === ultimaBuscaRuas) return;
+    ultimaBuscaRuas = termoNormalizado;
+
+    try {
+        // IMPORTANTE: ruas fica em OUTRO projeto Supabase.
+        // O cadastro de OS continua no Banco 1.
+        const campos = 'id,"NÚMERO DA RUA","TIPO","COMPLEMENTO DO NOME","NOME","NOME COMPLETO","BAIRRO","CEP","COORDENADAS"';
+        const termoUrl = encodeURIComponent(termo).replace(/%20/g, " ");
+        let filtro;
+
+        // A BUSCA DO ENDEREÇO É FEITA EXCLUSIVAMENTE PELA COLUNA "NOME"
+        // da tabela public.ruas no BANCO 2.
+        // "NÚMERO DA RUA" não é usado como filtro.
+        filtro = `NOME=ilike.*${termoUrl}*`;
+
+        const url = `${SUPABASE_RUAS_URL}/rest/v1/ruas?select=${campos}&${filtro}&order=NOME.asc&limit=15`;
+        const resposta = await fetch(url, {
+            method: "GET",
+            mode: "cors",
+            credentials: "omit",
+            headers: {
+                "apikey": SUPABASE_RUAS_PUBLISHABLE_KEY,
+                "Authorization": `Bearer ${SUPABASE_RUAS_PUBLISHABLE_KEY}`,
+                "Accept": "application/json"
+            }
+        });
+
+        const textoResposta = await resposta.text();
+        let dados = null;
+        try {
+            dados = textoResposta ? JSON.parse(textoResposta) : null;
+        } catch (_) {
+            dados = null;
+        }
+
+        if (!resposta.ok) {
+            const detalhe = (dados && (dados.message || dados.error_description || dados.hint || dados.error)) || textoResposta || `HTTP ${resposta.status}`;
+            throw new Error(`Banco de ruas (${resposta.status}): ${detalhe}`);
+        }
+
+        if (!Array.isArray(dados)) {
+            mostrarSugestoesRuas([]);
+            return;
+        }
+
+        // Ordena as sugestões pela maior correspondência.
+        const termoN = normalizar(termo);
+        dados.sort((a, b) => {
+            const aNome = normalizar(a["NOME COMPLETO"] || montarEndereco(a));
+            const bNome = normalizar(b["NOME COMPLETO"] || montarEndereco(b));
+            const aComeca = aNome.startsWith(termoN) ? 0 : 1;
+            const bComeca = bNome.startsWith(termoN) ? 0 : 1;
+            return aComeca - bComeca || aNome.localeCompare(bNome, "pt-BR");
+        });
+
+        ruas = dados;
+        mostrarSugestoesRuas(dados);
+    } catch (erro) {
+        console.error("Erro ao buscar ruas no Banco 2:", erro);
+        limparListaRuas();
+        lista.innerHTML = `<div style="color:#b00020;cursor:default;">${escaparHtml(erro.message)}</div>`;
+    }
+}
+
+input.addEventListener("input", () => {
+    const valor = input.value.trim();
+    ruaSelecionada = null;
+    bairro.value = "";
+    ultimaBuscaRuas = "";
+    clearTimeout(buscaRuasTimer);
+
+    if (!valor) {
+        limparListaRuas();
+        return;
+    }
+
+    buscaRuasTimer = setTimeout(() => buscarRuasNoBanco(valor), 250);
+});
+
+input.addEventListener("focus", () => {
+    if (input.value.trim()) {
+        ultimaBuscaRuas = "";
+        buscarRuasNoBanco(input.value.trim());
+    }
+});
+
+input.addEventListener("blur", () => {
+    setTimeout(() => {
+        const digitado = normalizar(input.value.trim());
+        if (digitado && ruas.length) {
+            const encontrada = ruas.find(r => normalizar(montarEndereco(r)) === digitado || normalizar(r["NOME COMPLETO"]) === digitado);
+            if (encontrada) selecionarRua(encontrada);
+        }
+        limparListaRuas();
+    }, 180);
+});
+
+document.addEventListener("click", event => {
+    if (!event.target.closest(".autocomplete")) limparListaRuas();
+});
+
+// AUTOCOMPLETE — RESPONSÁVEL E EQUIPAMENTO
+// Permite digitar livremente ou escolher uma das opções padronizadas.
+function ativarAutocomplete(campoId, listaId, opcoes) {
+    const campo = document.getElementById(campoId);
+    const lista = document.getElementById(listaId);
+    if (!campo || !lista) return;
+
+    function fechar() {
+        lista.innerHTML = "";
+    }
+
+    function mostrar(filtro = "") {
+        const termo = normalizar(filtro);
+        const encontrados = opcoes.filter(opcao => normalizar(opcao).includes(termo));
+
+        lista.innerHTML = "";
+        encontrados.forEach(opcao => {
+            const item = document.createElement("div");
+            item.textContent = opcao;
+            item.addEventListener("mousedown", evento => {
+                evento.preventDefault();
+                campo.value = opcao;
+                fechar();
+            });
+            lista.appendChild(item);
+        });
+
+        if (!encontrados.length && termo) {
+            const vazio = document.createElement("div");
+            vazio.textContent = "Nenhuma opção encontrada. Você pode manter o texto digitado.";
+            vazio.style.cssText = "color:#777;cursor:default;";
+            lista.appendChild(vazio);
+        }
+    }
+
+    campo.addEventListener("input", () => mostrar(campo.value));
+    campo.addEventListener("focus", () => mostrar(campo.value));
+    campo.addEventListener("blur", () => setTimeout(fechar, 180));
+    campo.addEventListener("keydown", evento => {
+        if (evento.key === "Escape") fechar();
+        if (evento.key === "ArrowDown" && lista.firstElementChild) {
+            evento.preventDefault();
+            lista.firstElementChild.dispatchEvent(new MouseEvent("mousedown", { bubbles: true }));
+        }
+    });
+}
+
+ativarAutocomplete("responsavel", "listaResponsaveis", [
+    "1 - Evandro Prisco",
+    "2 - Luiz Polita",
+    "3 - Luciano Roncon",
+    "4 - Márcio Claro",
+    "5 - Nando Gianasi"
+]);
+
+ativarAutocomplete("equipamento", "listaEquipamentos", [
+    "1 - Caminhão cata-bagulho",
+    "2 - Prancheta e talão",
+    "3 - Retroescavadeira",
+    "4 - Retroescavadeira e motoniveladora",
+    "5 - Roçadeiras",
+    "6 - Vassouras"
+]);
+
+// =========================
+// BANCO 1 - SUPABASE
+// OS 2027 — preencher após criar o novo projeto Supabase.
+// Não utilizar a chave secret/service_role neste HTML público.
+const SUPABASE_URL = "COLE_AQUI_A_URL_DO_PROJETO_SUPABASE_2027";
+const SUPABASE_PUBLISHABLE_KEY = "COLE_AQUI_A_CHAVE_PUBLISHABLE_2027";
+const BANCO_OS_CONFIGURADO =
+    SUPABASE_URL.startsWith("https://") &&
+    SUPABASE_URL.endsWith(".supabase.co") &&
+    SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_");
+
+// =========================
+// BANCO 2 - SUPABASE
+// ruas
+// =========================
+const SUPABASE_RUAS_URL = "https://ypykiczrahhjepwojaim.supabase.co";
+const SUPABASE_RUAS_PUBLISHABLE_KEY = "sb_publishable_7cjD1eDSihnnTR70q-3Ytg_diHgiKMy";
+
+let registros = [];
+let editandoId = null;
+
+function headersBanco() {
+    return {
+        "apikey": SUPABASE_PUBLISHABLE_KEY,
+        "Content-Type": "application/json",
+        "Accept": "application/json",
+        "Prefer": "return=representation"
+    };
+}
+
+async function apiBanco(endpoint, options = {}) {
+    if (!BANCO_OS_CONFIGURADO) {
+        throw new Error("O banco de OS 2027 ainda não foi configurado. Crie o projeto Supabase e informe a URL e a chave Publishable.");
+    }
+    const url = `${SUPABASE_URL}/rest/v1/${endpoint}`;
+
+    try {
+        const resposta = await fetch(url, {
+            ...options,
+            mode: "cors",
+            credentials: "omit",
+            headers: { ...headersBanco(), ...(options.headers || {}) }
+        });
+
+        const texto = await resposta.text();
+        let dados = null;
+
+        try {
+            dados = texto ? JSON.parse(texto) : null;
+        } catch (_) {
+            dados = texto || null;
+        }
+
+        if (!resposta.ok) {
+            const msg =
+                (dados && typeof dados === "object" && (
+                    dados.message ||
+                    dados.error_description ||
+                    dados.hint ||
+                    dados.error
+                )) ||
+                (typeof dados === "string" ? dados : "") ||
+                `HTTP ${resposta.status}`;
+
+            throw new Error(`Supabase ${resposta.status}: ${msg}`);
+        }
+
+        return dados;
+    } catch (erro) {
+        if (erro instanceof TypeError) {
+            throw new Error(
+                "Não foi possível conectar ao Supabase pelo GitHub Pages. " +
+                "Verifique a URL do projeto, a chave Publishable e as configurações de acesso do Supabase."
+            );
+        }
+        throw erro;
+    }
+}
+
+function numeroBanco(valor) {
+    if (valor === null || valor === undefined || valor === "") return 0;
+
+    if (typeof valor === "number") {
+        return Number.isFinite(valor) ? valor : 0;
+    }
+
+    let s = String(valor).trim();
+    if (!s) return 0;
+
+    s = s.replace(/\s/g, "");
+
+    if (s.includes(",") && s.includes(".")) {
+        s = s.replace(/\./g, "").replace(",", ".");
+    } else if (s.includes(",")) {
+        s = s.replace(",", ".");
+    }
+
+    const n = Number(s);
+    return Number.isFinite(n) ? n : 0;
+}
+
+// REGISTRO METEOROLÓGICO — Open-Meteo (reanálise histórica)
+const CLIMA_LOCAL = {
+    latitude: -23.67766,
+    longitude: -46.34962,
+    timezone: "America/Sao_Paulo",
+    local: "Ouro Fino Paulista, Ribeirão Pires/SP",
+    cemadenId: 4072
+};
+let climaAtual = null;
+let climaConsultaEmAndamento = false;
+
+function formatarClima(valor, unidade = "") {
+    if (valor === null || valor === undefined || valor === "") return "—";
+    const n = Number(valor);
+    return Number.isFinite(n) ? `${n.toLocaleString("pt-BR", {maximumFractionDigits:1})}${unidade}` : "—";
+}
+
+function descreverCodigoWMO(codigo) {
+    const c = Number(codigo);
+    if (c === 0) return "Céu limpo";
+    if ([1,2].includes(c)) return "Parcialmente nublado";
+    if (c === 3) return "Nublado";
+    if ([45,48].includes(c)) return "Neblina";
+    if ([51,53,55,56,57].includes(c)) return "Garoa";
+    if ([61,63,65,66,67,80,81,82].includes(c)) return "Chuvoso";
+    if ([71,73,75,77,85,86].includes(c)) return "Precipitação sólida";
+    if ([95,96,99].includes(c)) return "Trovoadas";
+    return "Condição variável";
+}
+
+function classificarClimaDia(chuva, nebulosidade, codigo) {
+    const c = Number(codigo);
+    if ((Number(chuva) || 0) >= 0.1 || [51,53,55,56,57,61,63,65,66,67,80,81,82,95,96,99].includes(c)) {
+        return descreverCodigoWMO(c) === "Garoa" ? "Garoa" :
+               ([95,96,99].includes(c) ? "Trovoadas" : "Chuvoso");
+    }
+    if ([45,48].includes(c)) return "Neblina";
+    const n = Number(nebulosidade);
+    if (Number.isFinite(n)) {
+        if (n <= 20) return "Ensolarado";
+        if (n <= 70) return "Parcialmente nublado";
+        return "Nublado";
+    }
+    return descreverCodigoWMO(c);
+}
+
+function exibirClima(dados, statusTexto, fonteTexto) {
+    const set = (id, valor) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = valor;
+    };
+    set("climaCondicao", dados?.condicao || "—");
+    set("climaChuva", dados?.chuva_mm == null ? "—" : formatarClima(dados.chuva_mm, " mm"));
+    set("climaTempMedia", dados?.temp_media == null ? "—" : formatarClima(dados.temp_media, " °C"));
+    set("climaTempMin", dados?.temp_min == null ? "—" : formatarClima(dados.temp_min, " °C"));
+    set("climaTempMax", dados?.temp_max == null ? "—" : formatarClima(dados.temp_max, " °C"));
+    set("climaNebulosidade", dados?.nebulosidade_pct == null ? "—" : formatarClima(dados.nebulosidade_pct, "%"));
+    set("climaCemaden", dados?.cemaden_mm == null ? "Pendente" : formatarClima(dados.cemaden_mm, " mm"));
+    set("climaStatus", statusTexto || "Sem consulta");
+    set("climaFonte", fonteTexto || "Sem dados meteorológicos para esta data.");
+}
+
+async function consultarClima(forcar = false) {
+    const dataExecucao = document.getElementById("inicio")?.value || "";
+    if (!dataExecucao) {
+        climaAtual = null;
+        exibirClima(null, "Aguardando data de início", "Preencha a data de início da execução para consultar o histórico meteorológico.");
+        return null;
+    }
+    if (!forcar && climaAtual?.data === dataExecucao) return climaAtual;
+    if (climaConsultaEmAndamento) return null;
+
+    // A API de arquivo histórico não é uma previsão. Datas futuras não podem ser consultadas.
+    const hojeLocal = new Intl.DateTimeFormat("en-CA", {timeZone: CLIMA_LOCAL.timezone, year:"numeric", month:"2-digit", day:"2-digit"}).format(new Date());
+    if (dataExecucao > hojeLocal) {
+        climaAtual = null;
+        exibirClima(null, "Data futura", "O histórico meteorológico ainda não está disponível para datas futuras. A OS poderá ser salva normalmente.");
+        return null;
+    }
+
+    climaConsultaEmAndamento = true;
+    exibirClima(null, "Consultando Open-Meteo…", "Buscando reanálise histórica para Ouro Fino Paulista. Aguarde.");
+    try {
+        const params = new URLSearchParams({
+            latitude: String(CLIMA_LOCAL.latitude),
+            longitude: String(CLIMA_LOCAL.longitude),
+            start_date: dataExecucao,
+            end_date: dataExecucao,
+            daily: "weather_code,temperature_2m_mean,temperature_2m_min,temperature_2m_max,precipitation_sum,cloud_cover_mean",
+            timezone: CLIMA_LOCAL.timezone,
+            temperature_unit: "celsius",
+            precipitation_unit: "mm"
+        });
+        const resposta = await fetch(`https://archive-api.open-meteo.com/v1/archive?${params.toString()}`);
+        if (!resposta.ok) throw new Error(`Open-Meteo respondeu HTTP ${resposta.status}`);
+        const json = await resposta.json();
+        if (json.error) throw new Error(json.reason || "A API não retornou dados.");
+        const d = json.daily;
+        if (!d || !Array.isArray(d.time) || !d.time.length || d.time[0] !== dataExecucao) {
+            throw new Error("Não há dados históricos disponíveis para a data selecionada.");
+        }
+        const valor = chave => Array.isArray(d[chave]) ? d[chave][0] : null;
+        const chuva = valor("precipitation_sum");
+        const nebulosidade = valor("cloud_cover_mean");
+        const codigo = valor("weather_code");
+        climaAtual = {
+            data: dataExecucao,
+            condicao: classificarClimaDia(chuva, nebulosidade, codigo),
+            chuva_mm: chuva,
+            temp_media: valor("temperature_2m_mean"),
+            temp_min: valor("temperature_2m_min"),
+            temp_max: valor("temperature_2m_max"),
+            nebulosidade_pct: nebulosidade,
+            codigo_wmo: codigo,
+            fonte: "Open-Meteo Historical Weather API (reanálise)",
+            consultado_em: new Date().toISOString(),
+            cemaden_mm: null,
+            cemaden_status: "PENDENTE_INTEGRACAO_PED"
+        };
+        exibirClima(climaAtual, "Consulta concluída", "Fonte: Open-Meteo · Reanálise histórica · Coordenada de referência do distrito. CEMADEN ID 4072 ainda depende de integração autenticada.");
+        return climaAtual;
+    } catch (erro) {
+        console.warn("Consulta meteorológica:", erro);
+        climaAtual = {
+            data: dataExecucao,
+            condicao: null, chuva_mm: null, temp_media: null, temp_min: null,
+            temp_max: null, nebulosidade_pct: null, codigo_wmo: null,
+            fonte: "Open-Meteo — consulta sem retorno",
+            consultado_em: new Date().toISOString(),
+            cemaden_mm: null,
+            cemaden_status: "PENDENTE_INTEGRACAO_PED"
+        };
+        exibirClima(climaAtual, "Sem dados", `${erro.message}. O cadastro da OS continuará disponível; nenhum valor climático será inventado.`);
+        return climaAtual;
+    } finally {
+        climaConsultaEmAndamento = false;
+    }
+}
+
+document.getElementById("inicio")?.addEventListener("change", () => {
+    climaAtual = null;
+    consultarClima();
+});
+
+function registroParaBanco(r) {
+    const pav = obterPavimentosDoEndereco(r.rua);
+
+    const terra = numeroBanco(pav?.terra);
+    const bloquete = numeroBanco(pav?.bloquete);
+    const paralelepipedo = numeroBanco(pav?.paralelepipedo);
+    const asfalto = numeroBanco(pav?.asfalto);
+
+    const valoresPavimento = [terra, bloquete, paralelepipedo, asfalto];
+    const totalPavimento = valoresPavimento.reduce((soma, valor) => soma + valor, 0);
+    const quantidadeTiposPavimento = valoresPavimento.filter(valor => valor > 0).length;
+
+    return {
+        os: String(r.os || "").trim(),
+        oficio: r.oficio || "",
+        data_solicitacao: r.data || null,
+        solicitante: r.solicitante || "",
+        contato: r.contato || "",
+        endereco: r.rua || "",
+        numero: r.numero || "",
+        bairro: r.bairro || "",
+        origem: r.origem || "",
+        tipo: r.tipo || "",
+        responsavel: r.responsavel || "",
+        equipamento: r.equipamento || "",
+        inicio: r.inicio || null,
+        fim: r.fim || null,
+        descricao: r.descricao || "",
+        servico_finalizado: r.servico_finalizado === true,
+        data_finalizacao: r.servico_finalizado === true ? (r.data_finalizacao || null) : null,
+        responsavel_finalizacao: r.servico_finalizado === true ? (r.responsavel || "") : null,
+        clima_data: r.clima?.data || r.inicio || null,
+        clima_condicao: r.clima?.condicao || null,
+        clima_chuva_mm: r.clima?.chuva_mm ?? null,
+        clima_temp_media: r.clima?.temp_media ?? null,
+        clima_temp_min: r.clima?.temp_min ?? null,
+        clima_temp_max: r.clima?.temp_max ?? null,
+        clima_nebulosidade_pct: r.clima?.nebulosidade_pct ?? null,
+        clima_codigo_wmo: r.clima?.codigo_wmo ?? null,
+        clima_fonte: r.clima?.fonte || null,
+        clima_consultado_em: r.clima?.consultado_em || null,
+        clima_cemaden_id: CLIMA_LOCAL.cemadenId,
+        clima_cemaden_mm: r.clima?.cemaden_mm ?? null,
+        clima_cemaden_status: r.clima?.cemaden_status || "PENDENTE_INTEGRACAO_PED",
+        terra: terra,
+        bloquete: bloquete,
+        paralelepipedo: paralelepipedo,
+        asfalto: asfalto,
+        total_pavimento: numeroBanco(totalPavimento),
+        quantidade_tipos_pavimento: quantidadeTiposPavimento
+    };
+}
+
+function bancoParaRegistro(r) {
+    return {
+        id: r.id,
+        os: r.os || "",
+        oficio: r.oficio || "",
+        data: r.data_solicitacao || "",
+        solicitante: r.solicitante || "",
+        contato: r.contato || "",
+        rua: r.endereco || "",
+        numero: r.numero || "",
+        bairro: r.bairro || "",
+        origem: r.origem || "",
+        tipo: r.tipo || "",
+        responsavel: r.responsavel || "",
+        equipamento: r.equipamento || "",
+        inicio: r.inicio || "",
+        fim: r.fim || "",
+        descricao: r.descricao || "",
+        servico_finalizado: r.servico_finalizado === true,
+        data_finalizacao: r.data_finalizacao || "",
+        responsavel_finalizacao: r.responsavel_finalizacao || "",
+        clima: r.clima_data || r.clima_condicao || r.clima_chuva_mm != null ? {
+            data: r.clima_data || r.inicio || "",
+            condicao: r.clima_condicao || null,
+            chuva_mm: r.clima_chuva_mm,
+            temp_media: r.clima_temp_media,
+            temp_min: r.clima_temp_min,
+            temp_max: r.clima_temp_max,
+            nebulosidade_pct: r.clima_nebulosidade_pct,
+            codigo_wmo: r.clima_codigo_wmo,
+            fonte: r.clima_fonte,
+            consultado_em: r.clima_consultado_em,
+            cemaden_mm: r.clima_cemaden_mm,
+            cemaden_status: r.clima_cemaden_status
+        } : null
+    };
+}
+
+async function carregarRegistros(silencioso = false) {
+    try {
+        let todas = [];
+        let offset = 0;
+        const limite = 1000;
+
+        while (true) {
+            const pagina = await apiBanco(`ordens_servico_2027?select=*&order=os.asc&limit=${limite}&offset=${offset}`);
+            if (!Array.isArray(pagina)) break;
+            todas.push(...pagina);
+            if (pagina.length < limite) break;
+            offset += limite;
+        }
+
+        registros = todas.map(bancoParaRegistro);
+        atualizar();
+        const status = document.getElementById("statusBanco");
+        if (status) status.textContent = `${registros.length} OS no banco online • ${ruas.length} ruas`;
+    } catch (erro) {
+        console.error("Erro ao consultar ordens_servico_2027 no Supabase:", erro);
+        const status = document.getElementById("statusBanco");
+        if (status) status.textContent = "ERRO AO LER OS: " + erro.message;
+        if (!silencioso) alert("Não foi possível consultar as ordens de serviço no Supabase.\\n\\n" + erro.message + "\\n\\nVerifique também a política SELECT da tabela ordens_servico_2027 (RLS).");
+    }
+}
+
+// REFERÊNCIAS DOS CAMPOS
+const campoOS = document.getElementById("os");
+const campoOficio = document.getElementById("oficio");
+const campoData = document.getElementById("data");
+const campoSolicitante = document.getElementById("solicitante");
+const campoContato = document.getElementById("contato");
+const campoNumero = document.getElementById("numero");
+const campoOrigem = document.getElementById("origem");
+const campoTipo = document.getElementById("tipo");
+const campoResponsavel = document.getElementById("responsavel");
+const campoEquipamento = document.getElementById("equipamento");
+const campoInicio = document.getElementById("inicio");
+const campoFim = document.getElementById("fim");
+const campoDescricao = document.getElementById("descricao");
+const campoServicoFinalizado = document.getElementById("servicoFinalizado");
+const campoDataFinalizacao = document.getElementById("dataFinalizacao");
+
+function dataLocalHoje() {
+    const agora = new Date();
+    const ano = agora.getFullYear();
+    const mes = String(agora.getMonth() + 1).padStart(2, "0");
+    const dia = String(agora.getDate()).padStart(2, "0");
+    return `${ano}-${mes}-${dia}`;
+}
+
+function alterarStatusFinalizacao() {
+    const finalizado = campoServicoFinalizado.checked;
+    const etiqueta = document.getElementById("statusFinalizacao");
+    const ajuda = document.getElementById("ajudaFinalizacao");
+    const blocoData = document.getElementById("blocoDataFinalizacao");
+    if (finalizado) {
+        if (!campoDataFinalizacao.value) campoDataFinalizacao.value = dataLocalHoje();
+        etiqueta.textContent = "SERVIÇO FINALIZADO";
+        etiqueta.className = "conclusao-status finalizado";
+        ajuda.textContent = "Conclusão confirmada. A data será gravada junto com a OS no Supabase.";
+        blocoData.hidden = false;
+    } else {
+        campoDataFinalizacao.value = "";
+        etiqueta.textContent = "PENDENTE DE CONCLUSÃO";
+        etiqueta.className = "conclusao-status pendente";
+        ajuda.textContent = "A OS permanece aberta até a confirmação da execução.";
+        blocoData.hidden = true;
+    }
+}
+
+function atualizarPainelExecucao() {
+    const total = registros.length;
+    const finalizadas = registros.filter(r => r.servico_finalizado === true).length;
+    const pendentes = total - finalizadas;
+    const percentual = total ? (finalizadas / total) * 100 : 0;
+    document.getElementById("totalOS").textContent = total;
+    document.getElementById("totalFinalizadas").textContent = finalizadas;
+    document.getElementById("totalPendentes").textContent = pendentes;
+    document.getElementById("percentualFinalizadas").textContent = `${percentual.toFixed(1).replace(".", ",")}%`;
+    document.getElementById("barraFinalizadas").style.width = `${percentual}%`;
+
+    const nomesMeses = ["Janeiro","Fevereiro","Março","Abril","Maio","Junho","Julho","Agosto","Setembro","Outubro","Novembro","Dezembro"];
+    const contagem = new Map();
+    registros.filter(r => r.servico_finalizado && r.data_finalizacao).forEach(r => {
+        const chave = r.data_finalizacao.slice(0, 7);
+        contagem.set(chave, (contagem.get(chave) || 0) + 1);
+    });
+    const tbody = document.getElementById("resumoMensalFinalizacoes");
+    const meses = [...contagem.keys()].sort();
+    tbody.innerHTML = meses.length ? meses.map(chave => {
+        const [ano, mes] = chave.split("-").map(Number);
+        return `<tr><td>${nomesMeses[mes - 1]} / ${ano}</td><td><strong>${contagem.get(chave)}</strong></td></tr>`;
+    }).join("") : '<tr><td colspan="2">Nenhum serviço finalizado registrado.</td></tr>';
+}
+
+function lerFormulario() {
+    return {
+        os: campoOS.value.trim(),
+        oficio: campoOficio.value.trim(),
+        data: campoData.value,
+        solicitante: campoSolicitante.value.trim(),
+        contato: campoContato.value.trim(),
+        rua: document.getElementById("rua").value.trim(),
+        numero: campoNumero.value.trim(),
+        bairro: document.getElementById("bairro").value.trim(),
+        origem: campoOrigem.value,
+        tipo: campoTipo.value,
+        responsavel: campoResponsavel.value.trim(),
+        equipamento: campoEquipamento.value.trim(),
+        inicio: campoInicio.value,
+        fim: campoFim.value,
+        descricao: campoDescricao.value.trim(),
+        servico_finalizado: campoServicoFinalizado.checked,
+        data_finalizacao: campoServicoFinalizado.checked ? (campoDataFinalizacao.value || dataLocalHoje()) : null,
+        clima: (climaAtual && climaAtual.data === campoInicio.value) ? climaAtual : null
+    };
+}
+
+async function salvar() {
+    const dado = lerFormulario();
+    if (!dado.os) { alert("Informe o Nº da OS."); campoOS.focus(); return; }
+    if (!dado.tipo) { alert("Selecione o Tipo de Serviço."); campoTipo.focus(); return; }
+
+    try {
+        if (dado.inicio && (!climaAtual || climaAtual.data !== dado.inicio)) {
+            await consultarClima();
+            dado.clima = climaAtual && climaAtual.data === dado.inicio ? climaAtual : null;
+        }
+        const payload = registroParaBanco(dado);
+        const resultado = await apiBanco("ordens_servico_2027", {
+            method: "POST",
+            body: JSON.stringify(payload)
+        });
+        const salvo = Array.isArray(resultado) ? resultado[0] : resultado;
+        if (salvo) registros.push(bancoParaRegistro(salvo));
+        else await carregarRegistros(true);
+        limparFormulario();
+        atualizar();
+        alert(`OS ${dado.os} salva no banco online.`);
+    } catch (erro) {
+        console.error(erro);
+        alert("Não foi possível salvar a OS.\n\n" + erro.message);
+    }
+}
+
+async function atualizar() {
+    const tbody = document.querySelector("#tabela tbody");
+    tbody.innerHTML = "";
+
+    registros.forEach((r) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+            <td>${escaparHtml(r.os)}</td>
+            <td>${escaparHtml(r.oficio)}</td>
+            <td>${escaparHtml(r.data)}</td>
+            <td>${escaparHtml(r.solicitante)}</td>
+            <td>${escaparHtml(r.rua)}</td>
+            <td>${escaparHtml(r.numero)}</td>
+            <td>${escaparHtml(r.bairro)}</td>
+            <td><span class="status-os ${r.servico_finalizado ? "finalizado" : "pendente"}">${r.servico_finalizado ? "FINALIZADO" : "PENDENTE"}</span></td>
+            <td>
+                <button type="button" onclick="editarRegistro('${String(r.id || "").replace(/'/g,"")}')">✏️</button>
+            </td>
+        `;
+        tbody.appendChild(tr);
+    });
+    atualizarPainelExecucao();
+}
+
+async function editarRegistro(id) {
+    const r = registros.find(x => String(x.id) === String(id));
+    if (!r) return;
+
+    campoOS.value = r.os;
+    campoOficio.value = r.oficio;
+    campoData.value = r.data;
+    campoSolicitante.value = r.solicitante;
+    campoContato.value = r.contato;
+    document.getElementById("rua").value = r.rua;
+    campoNumero.value = r.numero;
+    document.getElementById("bairro").value = r.bairro;
+    campoOrigem.value = r.origem;
+    campoTipo.value = r.tipo;
+    campoResponsavel.value = r.responsavel;
+    campoEquipamento.value = r.equipamento;
+    campoInicio.value = r.inicio;
+    campoFim.value = r.fim;
+    campoDescricao.value = r.descricao;
+    campoServicoFinalizado.checked = r.servico_finalizado === true;
+    campoDataFinalizacao.value = r.data_finalizacao || "";
+    alterarStatusFinalizacao();
+    climaAtual = r.clima || null;
+    if (climaAtual) exibirClima(climaAtual, "Dados gravados na OS", `Registro climático recuperado do Supabase. Fonte: ${climaAtual.fonte || "não informada"}.`);
+    else exibirClima(null, r.inicio ? "Sem registro climático" : "Aguardando data de início", "Esta OS ainda não possui dados meteorológicos gravados.");
+
+    const encontrada = ruas.find(x => normalizar(montarEndereco(x)) === normalizar(r.rua));
+    if (encontrada) ruaSelecionada = encontrada;
+
+    editandoId = id;
+    const botao = document.querySelector('button[onclick="salvar()"]');
+    if (botao) botao.textContent = "Atualizar";
+    window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function removerRegistro(id) {
+    alert("A exclusão de OS pelo cadastro está desativada para proteger os dados do banco online.");
+}
+
+function apagarUltimo() {
+    alert("A exclusão de OS pelo cadastro está desativada. Use apenas o botão Limpar para limpar o formulário.");
+}
+
+// IMPORTANTE: LimparFormulario() atua SOMENTE nos campos da tela.
+// Não faz DELETE, PATCH ou qualquer alteração no Supabase.
+// Os registros já salvos no banco permanecem intactos.
+function limparFormulario() {
+    [campoOS,campoOficio,campoData,campoSolicitante,campoContato,campoNumero,
+     campoResponsavel,campoEquipamento,campoInicio,campoFim,campoDescricao].forEach(c => c.value = "");
+    campoServicoFinalizado.checked = false;
+    campoDataFinalizacao.value = "";
+    alterarStatusFinalizacao();
+    campoOrigem.value = "";
+    campoTipo.value = "";
+    climaAtual = null;
+    exibirClima(null, "Aguardando data de início", "Preencha a data de início da execução para consultar o histórico meteorológico.");
+    document.getElementById("rua").value = "";
+    document.getElementById("bairro").value = "";
+    ruaSelecionada = null;
+    editandoId = null;
+    const botao = document.querySelector('button[onclick="salvar()"]');
+    if (botao) botao.textContent = "Salvar";
+}
+
+// Se clicar em salvar enquanto estiver editando, transforma o botão em atualização.
+const salvarOriginal = salvar;
+async function salvarComEdicao() {
+    if (!editandoId) return salvarOriginal();
+    const dado = lerFormulario();
+    if (!dado.os) { alert("Informe o Nº da OS."); return; }
+
+    try {
+        if (dado.inicio && (!climaAtual || climaAtual.data !== dado.inicio)) {
+            await consultarClima();
+            dado.clima = climaAtual && climaAtual.data === dado.inicio ? climaAtual : null;
+        }
+        await apiBanco(`ordens_servico_2027?id=eq.${encodeURIComponent(editandoId)}`, {
+            method: "PATCH",
+            body: JSON.stringify(registroParaBanco(dado))
+        });
+        await carregarRegistros(true);
+        limparFormulario();
+        alert(`OS ${dado.os} atualizada.`);
+    } catch (erro) {
+        alert("Não foi possível atualizar.\n\n" + erro.message);
+    }
+}
+window.salvar = salvarComEdicao;
+
+// STATUS DO BANCO — reutiliza o elemento do novo layout.
+const statusExistente = document.getElementById("statusBanco");
+if (statusExistente) statusExistente.textContent = "Conectando ao banco 2027...";
+
+// EXPORTAR EXCEL
+function valorNumerico(valor) {
+    if (valor === null || valor === undefined || valor === "") return 0;
+    const texto = String(valor).trim().replace(/\./g, "").replace(",", ".");
+    const numero = Number(texto);
+    return Number.isFinite(numero) ? numero : 0;
+}
+
+function formatarMetragem(valor) {
+    if (!valor) return "";
+    return Number.isInteger(valor)
+        ? String(valor)
+        : String(Number(valor.toFixed(2))).replace(".", ",");
+}
+
+function obterPavimentosDoEndereco(endereco) {
+    const enderecoNormalizado = normalizar(endereco);
+    let rua = ruaSelecionada;
+
+    if (!rua || normalizar(montarEndereco(rua)) !== enderecoNormalizado) {
+        rua = ruas.find(r => normalizar(montarEndereco(r)) === enderecoNormalizado);
+    }
+    if (!rua) {
+        rua = ruas.find(r => {
+            const completo = normalizar(montarEndereco(r));
+            return completo && (enderecoNormalizado.includes(completo) || completo.includes(enderecoNormalizado));
+        });
+    }
+    if (!rua) return {terra:0,bloquete:0,paralelepipedo:0,asfalto:0,total:0,quantidadeTipos:0};
+
+    const terra = valorNumerico(rua["TERRA"]);
+    const bloquete = valorNumerico(rua["BLOQUETE"]);
+    const paralelepipedo = valorNumerico(rua["PARALELEPÍPEDO"]);
+    const asfalto = valorNumerico(rua["ASFALTO"]);
+    const valores = [terra,bloquete,paralelepipedo,asfalto];
+    const quantidadeTipos = valores.filter(v => v > 0).length;
+    const soma = valores.reduce((a,b) => a+b,0);
+
+    return {
+        terra,bloquete,paralelepipedo,asfalto,
+        total: quantidadeTipos > 1 ? soma : 0,
+        quantidadeTipos
+    };
+}
+
+function exportarExcel() {
+    if (!registros.length) { alert("Não há ordens de serviço para exportar."); return; }
+    if (typeof XLSX === "undefined") { alert("A biblioteca de Excel não foi carregada."); return; }
+
+    const dados = registros.map(r => {
+        const pav = obterPavimentosDoEndereco(r.rua || "");
+        return {
+            "Os":r.os||"", "Oficio":r.oficio||"", "Data":r.data||"",
+            "Solicitante":r.solicitante||"", "Contato":r.contato||"",
+            "Endereco":r.rua||"", "Numero":r.numero||"", "Bairro":r.bairro||"",
+            "Origem":r.origem||"", "Tipo":r.tipo||"", "Responsavel":r.responsavel||"",
+            "Equipamento":r.equipamento||"", "Inicio":r.inicio||"", "Fim":r.fim||"",
+            "Descricao":r.descricao||"",
+            "Status da OS":r.servico_finalizado ? "FINALIZADO" : "PENDENTE DE CONCLUSÃO",
+            "Data da finalização":r.data_finalizacao||"",
+            "Responsável pela finalização":r.responsavel_finalizacao||r.responsavel||"",
+            "Clima - Data":r.clima?.data||r.inicio||"",
+            "Clima - Condição":r.clima?.condicao||"",
+            "Clima - Chuva (mm)":r.clima?.chuva_mm ?? "",
+            "Clima - Temperatura média (°C)":r.clima?.temp_media ?? "",
+            "Clima - Temperatura mínima (°C)":r.clima?.temp_min ?? "",
+            "Clima - Temperatura máxima (°C)":r.clima?.temp_max ?? "",
+            "Clima - Nebulosidade (%)":r.clima?.nebulosidade_pct ?? "",
+            "Clima - Fonte":r.clima?.fonte||"",
+            "Clima - CEMADEN (mm)":r.clima?.cemaden_mm ?? "",
+            "Terra":formatarMetragem(pav.terra), "Bloquete":formatarMetragem(pav.bloquete),
+            "Paralelepípedo":formatarMetragem(pav.paralelepipedo),
+            "Asfalto":formatarMetragem(pav.asfalto), "Total":formatarMetragem(pav.total)
+        };
+    });
+    const ws = XLSX.utils.json_to_sheet(dados);
+    ws["!cols"] = [
+        {wch:12},{wch:14},{wch:12},{wch:25},{wch:18},{wch:45},{wch:10},{wch:24},
+        {wch:18},{wch:30},{wch:24},{wch:20},{wch:12},{wch:12},{wch:50},
+        {wch:12},{wch:12},{wch:18},{wch:12},{wch:12},
+        {wch:12},{wch:18},{wch:16},{wch:22},{wch:22},{wch:22},{wch:18},{wch:38},{wch:18}
+    ];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, "Ordens de Serviço");
+    XLSX.writeFile(wb, "ordens_de_servico.xlsx");
+}
+
+// Inicialização: as OS são carregadas do banco. As ruas são consultadas sob demanda,
+// diretamente na tabela ruas, sem baixar a tabela inteira.
+(async function iniciarSistema() {
+    const status = document.getElementById("statusBanco");
+    if (!BANCO_OS_CONFIGURADO) {
+        if (status) status.textContent = "Banco OS 2027 ainda não configurado";
+        console.info("Configure SUPABASE_URL e SUPABASE_PUBLISHABLE_KEY para ativar o banco de OS 2027.");
+        return;
+    }
+    if (status) status.textContent = "Conectando ao Supabase 2027...";
+    await carregarRegistros();
+})();
+if (BANCO_OS_CONFIGURADO) {
+    setInterval(() => carregarRegistros(true), 10000);
+}
+
+</script>
+</body>
+</html>
