@@ -21,7 +21,7 @@ h1{margin:3px 0 0;color:var(--navy);font-size:clamp(22px,3vw,30px);line-height:1
 .panel{margin-bottom:19px;overflow:visible}.heading{display:flex;align-items:center;gap:11px;padding:16px 20px;border-bottom:1px solid var(--line);background:linear-gradient(90deg,#f8fbfe,#fff);border-radius:var(--radius) var(--radius) 0 0}
 .num{display:grid;place-items:center;width:30px;height:30px;flex:0 0 30px;border-radius:9px;background:var(--navy);color:#fff;font-weight:800}
 .heading h2,.table-title{margin:0;color:var(--navy);font-size:14px;font-weight:800}.heading p,.table-sub{margin:2px 0 0;color:var(--muted);font-size:10px}
-.content{padding:20px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 14px}
+.content{padding:20px}.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px 14px}.subpanel{grid-column:span 6;min-width:0;padding:14px;border:1px solid #d7e3ee;border-radius:11px;background:#f8fbfe}.subpanel-title{display:flex;align-items:center;gap:8px;margin:0 0 12px;color:var(--navy);font-size:11px;font-weight:800}.subpanel-title:before{content:"";width:4px;height:16px;border-radius:4px;background:var(--blue)}.subpanel .field{width:100%}
 .field{display:flex;flex-direction:column;min-width:0}.field label{margin:0 0 7px;color:#42546a;font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase}
 .field label span{color:#8492a1;font-weight:500;letter-spacing:0;text-transform:none}
 .field input,.field select,.field textarea{width:100%;min-height:42px;padding:10px 12px;color:var(--ink);background:#fbfcfe;border:1px solid #d5dee8;border-radius:8px;outline:none;font:500 12px Montserrat,Arial,sans-serif;transition:.18s}
@@ -40,7 +40,7 @@ button:hover{transform:translateY(-1px)}.primary{background:var(--navy);color:#f
 #tabela td button{min-height:30px;padding:6px 9px;background:var(--soft);color:var(--navy);border:1px solid #d3e4f3;font-size:10px}
 .footer{margin-top:19px;padding:10px 16px}.footer img{display:block;width:100%;max-height:105px;object-fit:contain}
 .conclusao-card{grid-column:span 12;border:1px solid #d7e5f2;border-radius:10px;background:#f8fbfe;padding:14px 16px}.conclusao-linha{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.conclusao-linha input[type=checkbox]{width:20px;height:20px;accent-color:var(--success);cursor:pointer}.conclusao-linha label{font-size:12px;font-weight:800;color:var(--navy);cursor:pointer}.conclusao-status{display:inline-flex;align-items:center;padding:5px 9px;border-radius:20px;font-size:9px;font-weight:800;letter-spacing:.04em}.conclusao-status.pendente{background:#fff4df;color:#946200;border:1px solid #f0dcae}.conclusao-status.finalizado{background:#e8f5ed;color:#24734c;border:1px solid #c5e4d0}.conclusao-ajuda{margin:8px 0 0;color:var(--muted);font-size:10px}.conclusao-data{margin-top:12px;max-width:260px}.painel-execucao{padding:16px 20px}.metricas-execucao{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}.metrica-execucao{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfcfe}.metrica-execucao strong{display:block;color:var(--navy);font-size:24px;line-height:1.2}.metrica-execucao small{display:block;margin-top:5px;color:var(--muted);font-size:9px;font-weight:800;text-transform:uppercase}.metrica-execucao.finalizadas strong{color:var(--success)}.metrica-execucao.pendentes strong{color:#946200}.barra-progresso{height:9px;margin-top:14px;overflow:hidden;background:#e9eef3;border-radius:20px}.barra-progresso span{display:block;height:100%;width:0;background:var(--success);border-radius:20px;transition:width .2s}.mensal-wrap{margin-top:18px;overflow-x:auto}.mensal-titulo{margin:0 0 8px;color:var(--navy);font-size:11px;font-weight:800}.mensal-tabela{width:100%;border-collapse:collapse;font-size:10px}.mensal-tabela th,.mensal-tabela td{padding:8px 10px;border-bottom:1px solid #e9eef3;text-align:left}.mensal-tabela th{background:#f1f6fb;color:var(--navy);font-size:9px;text-transform:uppercase}.status-os{display:inline-block;padding:4px 7px;border-radius:20px;font-size:9px;font-weight:800;white-space:nowrap}.status-os.pendente{background:#fff4df;color:#946200}.status-os.finalizado{background:#e8f5ed;color:#24734c}.clima-card{border:1px solid #d7e5f2;border-radius:10px;background:#f7fbff;padding:14px 16px}.clima-topo{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.clima-status{font-size:10px;font-weight:800;color:var(--blue)}.clima-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}.clima-item{background:#fff;border:1px solid #e3ebf3;border-radius:8px;padding:10px}.clima-item small{display:block;color:var(--muted);font-size:9px;font-weight:700;text-transform:uppercase}.clima-item strong{display:block;margin-top:3px;color:var(--navy);font-size:14px}.clima-nota{margin:10px 0 0;color:#647589;font-size:10px}.clima-acao{margin-top:10px}.clima-acao button{min-height:32px;padding:7px 11px}@media(max-width:760px){.clima-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.metricas-execucao{grid-template-columns:repeat(2,minmax(0,1fr))}.painel-execucao{padding:14px}}
-@media(max-width:760px){.page{width:calc(100% - 22px);margin:12px auto 24px}.brand{padding:12px}.brand img{max-height:90px;object-position:center}.intro{align-items:flex-start;flex-direction:column}.content{padding:14px}.heading,.table-head{padding:13px 14px}.grid{gap:13px 10px}.s8,.s7,.s6,.s5,.s4,.s3,.s2{grid-column:span 6}.actions{padding:13px 14px}.actions button{flex:1 1 calc(50% - 8px)}.status{flex:1 1 100%;margin:3px 0 0}}
+@media(max-width:760px){.subpanel{grid-column:span 12}.page{width:calc(100% - 22px);margin:12px auto 24px}.brand{padding:12px}.brand img{max-height:90px;object-position:center}.intro{align-items:flex-start;flex-direction:column}.content{padding:14px}.heading,.table-head{padding:13px 14px}.grid{gap:13px 10px}.s8,.s7,.s6,.s5,.s4,.s3,.s2{grid-column:span 6}.actions{padding:13px 14px}.actions button{flex:1 1 calc(50% - 8px)}.status{flex:1 1 100%;margin:3px 0 0}}
 @media(max-width:440px){.s8,.s7,.s6,.s5,.s4,.s3,.s2{grid-column:span 12}.actions button{flex-basis:100%}h1{font-size:22px}.field input,.field select,.field textarea{min-height:44px}}
 @media print{body{background:#fff}.page{width:100%;margin:0}.actions,.table-panel{display:none!important}.brand,.panel,.footer{box-shadow:none;break-inside:avoid}}
 </style>
@@ -84,10 +84,10 @@ button:hover{transform:translateY(-1px)}.primary{background:var(--navy);color:#f
 </select></div>
 <div class="field s6"><label for="tipo">Tipo de serviço *</label><select id="tipo">
 <option value="">Selecione...</option>
-<option>1 - Apoio a munícipe</option><option>2 - Caiação</option><option>3 - Caminhão Pipas</option><option>4 - Capinação</option><option>5 - Cata Bagulho</option><option>6 - Construção</option><option>7 - Desassoreamento</option><option>8 - Descarte Irregular</option><option>9 - Drenagem</option><option>10 - Emergência</option><option>11 - Fiscalização</option><option>12 - Iluminação Pública</option><option>13 - Limpeza de Boca de Lobo/ Boca de Leão</option><option>14 - Manutenção/Limpeza de Mobiliário Urbano</option><option>15 - Manutenção em Ponto de Ônibus</option><option>16 - Manutenção/Reparo em Vias</option><option>17 - Nivelamento</option><option>18 - Poda de Árvores</option><option>19 - Recolha de Capinação/ Recolha de Poda</option><option>20 - Remoção de Árvores</option><option>21 - Remoção de Ponto de Ônibus</option><option>22 - Tapa Buraco</option><option>23 - Troca de Tampa/ Reparo de Gradil</option><option>24 - Varrição de rua</option>
+<option>1 - Apoio a munícipe</option><option>2 - Caiação</option><option>3 - Caminhão Pipa</option><option>4 - Capinação</option><option>5 - Cata Bagulho</option><option>6 - Construção</option><option>7 - Desassoreamento</option><option>8 - Descarte Irregular</option><option>9 - Drenagem</option><option>10 - Emergência</option><option>11 - Fiscalização</option><option>12 - Iluminação Pública</option><option>13 - Limpeza de Boca de Lobo/ Boca de Leão</option><option>14 - Manutenção/Limpeza de Mobiliário Urbano</option><option>15 - Manutenção em Ponto de Ônibus</option><option>16 - Manutenção/Reparo em Vias</option><option>17 - Nivelamento</option><option>18 - Poda de Árvores</option><option>19 - Recolha de Capinação/ Recolha de Poda</option><option>20 - Remoção de Árvores</option><option>21 - Remoção de Ponto de Ônibus</option><option>22 - Tapa Buraco</option><option>23 - Troca de Tampa/ Reparo de Gradil</option><option>24 - Varrição de rua</option>
 </select></div>
-<div class="field s6 autocomplete"><label for="responsavel">Responsável</label><input id="responsavel" autocomplete="off" placeholder="Digite ou selecione o responsável"><div id="listaResponsaveis" class="lista"></div></div>
-<div class="field s6 autocomplete"><label for="equipamento">Equipamento</label><input id="equipamento" autocomplete="off" placeholder="Digite ou selecione o equipamento"><div id="listaEquipamentos" class="lista"></div></div>
+<div class="subpanel s6"><h3 class="subpanel-title">Responsável</h3><div class="field autocomplete"><label for="responsavel">Responsável pela execução</label><input id="responsavel" autocomplete="off" placeholder="Digite ou selecione o responsável"><div id="listaResponsaveis" class="lista"></div></div></div>
+<div class="subpanel s6"><h3 class="subpanel-title">Equipamento</h3><div class="field autocomplete"><label for="equipamento">Equipamento utilizado</label><input id="equipamento" autocomplete="off" placeholder="Digite ou selecione o equipamento"><div id="listaEquipamentos" class="lista"></div></div></div>
 <div class="field s6"><label for="inicio">Data de início</label><input id="inicio" type="date"></div>
 <div class="field s6"><label for="fim">Data de término</label><input id="fim" type="date"></div>
 <div class="field s12"><label for="descricao">Descrição do serviço</label><textarea id="descricao" rows="4" placeholder="Descreva a solicitação, as providências e as observações relevantes..."></textarea></div>
@@ -388,18 +388,21 @@ function ativarAutocomplete(campoId, listaId, opcoes) {
 ativarAutocomplete("responsavel", "listaResponsaveis", [
     "1 - Evandro Prisco",
     "2 - Luiz Polita",
-    "3 - Luciano Roncon",
-    "4 - Márcio Claro",
-    "5 - Nando Gianasi"
+    "3 - Luiz Ventura",
+    "4 - Luciano Roncon",
+    "5 - Márcio Claro",
+    "6 - Nando Gianasi"
 ]);
 
 ativarAutocomplete("equipamento", "listaEquipamentos", [
-    "1 - Caminhão cata-bagulho",
-    "2 - Prancheta e talão",
-    "3 - Retroescavadeira",
-    "4 - Retroescavadeira e motoniveladora",
-    "5 - Roçadeiras",
-    "6 - Vassouras"
+ "1 - Caminhão cata-bagulho",
+    "2 - Caminhão muck e cesto",
+    "3 - Prancheta e talão",
+    "4 - Retroescavadeira",
+    "5 - Retroescavadeira e Caminhão Basculante",
+    "6 - Retroescavadeira, Caminhão Basculante e Motoniveladora (Kit Patrol)",
+    "7 - Roçadeiras",
+    "8 - Vassouras"
 ]);
 
 // =========================
